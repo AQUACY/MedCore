@@ -1,0 +1,1 @@
+"""MedCore API application package."""

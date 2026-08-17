@@ -1,0 +1,79 @@
+services:
+  db:
+    image: mysql:8.0
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpass
+      MYSQL_DATABASE: medcore
+      MYSQL_USER: medcore
+      MYSQL_PASSWORD: medcore
+    ports:
+      - "3306:3306"
+    volumes:
+      - medcore_mysql:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-umedcore", "-pmedcore"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    volumes:
+      - medcore_redis:/data
+
+  api:
+    build: ./backend
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: mysql+pymysql://medcore:medcore@db:3306/medcore
+      REDIS_URL: redis://redis:6379/0
+      SECRET_KEY: medcore-dev-secret-change-in-production-32
+      CORS_ORIGINS: http://localhost:9000,http://127.0.0.1:9000,http://localhost:8080
+      UPLOAD_DIR: /app/uploads
+      DEBUG: "false"
+    ports:
+      - "8000:8000"
+    volumes:
+      - medcore_uploads:/app/uploads
+      - ./backend:/app
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_started
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+
+  worker:
+    build: ./backend
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: mysql+pymysql://medcore:medcore@db:3306/medcore
+      REDIS_URL: redis://redis:6379/0
+      SECRET_KEY: medcore-dev-secret-change-in-production-32
+      UPLOAD_DIR: /app/uploads
+    volumes:
+      - medcore_uploads:/app/uploads
+      - ./backend:/app
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_started
+    command: python -m app.worker
+
+  web:
+    build: ./frontend
+    restart: unless-stopped
+    ports:
+      - "9000:80"
+    depends_on:
+      - api
+
+volumes:
+  medcore_mysql:
+  medcore_redis:
+  medcore_uploads:

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MedCore Support</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Manrope:wght@500;600;700&display=swap" rel="stylesheet" />
+    <style>
+      html, body, #q-app { margin: 0; min-height: 100%; font-family: Figtree, system-ui, sans-serif; }
+      .boot-fallback {
+        max-width: 32rem;
+        margin: 4rem auto;
+        padding: 1.5rem;
+        color: #0f172a;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="q-app">
+      <div class="boot-fallback">
+        <h1 style="margin:0 0 .5rem; letter-spacing:-.03em;">MedCore</h1>
+        <p>Loading the app…</p>
+        <p style="color:#64748b; font-size:.9rem;">
+          Use <strong>http://localhost:9000</strong> (frontend).<br />
+          Port <strong>8000</strong> is the API only (<a href="http://localhost:8000/docs">/docs</a>).
+        </p>
+      </div>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

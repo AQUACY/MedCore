@@ -1,0 +1,25 @@
+# Dependencies / env
+.env
+.env.local
+*.pyc
+__pycache__/
+.pytest_cache/
+.mypy_cache/
+.venv/
+venv/
+backend/uploads/
+*.db
+
+# Node
+frontend/node_modules/
+frontend/dist/
+frontend/.quasar/
+
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
